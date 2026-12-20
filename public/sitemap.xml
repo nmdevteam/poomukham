@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset
+  xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+  xmlns:image="http://www.google.com/schemas/sitemap-image/1.1"
+>
+  <url>
+    <loc>https://poomukham.org/</loc>
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+    <image:image>
+      <image:loc>https://poomukham.org/assets/aistudio/logo_db26c82a.jpeg</image:loc>
+      <image:title>Poomukham Charitable Trust Logo</image:title>
+      <image:caption>Poomukham Charitable Trust — പൂമുഖം സാംസ്കാരിക നിലയം കൊച്ചന്നൂർ</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://poomukham.org/medical-camp/registration</loc>
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://poomukham.org/assets/aistudio/logo_db26c82a.jpeg</image:loc>
+      <image:title>Poomukham Free Mega Medical Camp Registration</image:title>
+      <image:caption>Poomukham - Malankara Medical Mission Joint Free Mega Medical Camp registration portal</image:caption>
+    </image:image>
+  </url>
+</urlset>

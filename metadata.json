@@ -1,0 +1,6 @@
+{
+  "name": "Poomukham Charitable Trust",
+  "description": "Official website and medical camp registration portal for Poomukham Charitable Trust, Kochannur, Kerala. Together for a Better Community.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

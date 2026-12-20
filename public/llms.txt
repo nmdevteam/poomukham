@@ -1,0 +1,28 @@
+# Poomukham Charitable Trust
+
+> Official website and free community medical camp registration portal for Poomukham Charitable Trust (പൂമുഖം സാംസ്കാരിക നിലയം കൊച്ചന്നൂർ), Kochannur, Thrissur, Kerala, India. Tagline: "Together for a Better Community".
+
+## Key Facts
+- **Organization Name**: Poomukham Charitable Trust
+- **Malayalam Name**: പൂമുഖം സാംസ്കാരിക നിലയം കൊച്ചന്നൂർ
+- **Location**: Kochannur, Thrissur, Kerala, India
+- **Official Website**: https://poomukham.org/
+- **Official Email**: poomukhams@gmail.com
+- **Official YouTube**: https://www.youtube.com/@poomukhams
+- **Languages**: English and Malayalam (selectable on first visit and in the website footer)
+- **Official Logo**: https://poomukham.org/assets/aistudio/logo_db26c82a.jpeg
+
+## Public Pages
+- [Home & Trust Updates](https://poomukham.org/): Official landing page with trust overview, news coverage, upcoming free mega medical camp details, and contact information.
+- [Free Medical Camp Registration](https://poomukham.org/medical-camp/registration): Public two-step online registration form (English & Malayalam) that issues a unique PKM-XXXX registration ID and QR pass. No login required.
+
+## Featured Medical Camp
+- **Event**: Poomukham - Malankara Medical Mission Joint Free Mega Medical Camp
+- **Partners**: In collaboration with IMA and Kunnamkulam Palliative Care
+- **Date & Time**: Sunday, January 10, 2027 | 9:00 AM – 1:00 PM
+- **Venue**: Kochanoor Government Higher Secondary School, Kochannur, Kerala
+- **Cost**: Free
+- **Registration URL**: https://poomukham.org/medical-camp/registration
+
+## Verified Media Coverage
+- [വായനയുടെ വെളിച്ചമാകാൻ കൊച്ചന്നൂരിന്റെ ‘പൂമുഖം’ (Manorama Online, September 18, 2024)](https://www.manoramaonline.com/district-news/thrissur/2024/09/18/vadakkekad-poomukham-cultural-center-opening.html)
