@@ -2,7 +2,7 @@ import type { BannerConfig, DepartmentConfig, MedicalConditionKey } from '../typ
 
 export const DEFAULT_BANNER_IMAGE = '/src/assets/images/hero_medicamp_banner_1797515891919.jpg';
 export const CARE_CONSULTATION_IMAGE = '/src/assets/images/camp_care_consultation_1797515893970.jpg';
-export const DEFAULT_HERO_IMAGE = '/assets/aistudio/image_58227254.png';
+export const DEFAULT_HERO_IMAGE = '/assets/aistudio/image_0d2949f8.png';
 
 export const DEFAULT_BANNER_CONFIG: BannerConfig = {
   titleEn: 'Community Multi-Specialty Medical Camp 2026',
