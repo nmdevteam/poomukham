@@ -17,7 +17,7 @@ import { subscribeCampSettings } from './services/campService';
 import type { CampSettings, Language, RegistrationRecord } from './types/medicamp';
 
 const SITE_ORIGIN = 'https://poomukham.org';
-const OFFICIAL_LOGO_URL = `${SITE_ORIGIN}/assets/aistudio/logo_db26c82a.jpeg`;
+const SOCIAL_PREVIEW_IMAGE_URL = `${SITE_ORIGIN}/assets/poomukham-social-preview.png`;
 
 function setMetaTag(attr: 'name' | 'property', key: string, content: string): void {
   let el = document.querySelector(`meta[${attr}="${key}"]`);
@@ -63,12 +63,12 @@ function RouteMetadataSync() {
     setMetaTag('property', 'og:title', title);
     setMetaTag('property', 'og:description', description);
     setMetaTag('property', 'og:url', canonicalUrl);
-    setMetaTag('property', 'og:image', OFFICIAL_LOGO_URL);
-    setMetaTag('property', 'og:image:secure_url', OFFICIAL_LOGO_URL);
+    setMetaTag('property', 'og:image', SOCIAL_PREVIEW_IMAGE_URL);
+    setMetaTag('property', 'og:image:secure_url', SOCIAL_PREVIEW_IMAGE_URL);
     setMetaTag('name', 'twitter:title', title);
     setMetaTag('name', 'twitter:description', description);
     setMetaTag('name', 'twitter:url', canonicalUrl);
-    setMetaTag('name', 'twitter:image', OFFICIAL_LOGO_URL);
+    setMetaTag('name', 'twitter:image', SOCIAL_PREVIEW_IMAGE_URL);
   }, [pathname]);
 
   return null;
