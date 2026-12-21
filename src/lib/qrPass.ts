@@ -14,13 +14,17 @@ const PASS_COPY = {
     name: 'NAME',
     registrationId: 'REGISTRATION ID',
     mobile: 'MOBILE',
-    brand: 'POOMUKHAM / MALANKARA MEDICAL MISSION',
+    date: 'Date',
+    time: 'Time',
+    venue: 'Venue',
   },
   ml: {
     name: 'പേര്',
     registrationId: 'രജിസ്ട്രേഷൻ ഐഡി',
     mobile: 'മൊബൈൽ',
-    brand: 'പൂമുഖം / മലങ്കര മെഡിക്കൽ മിഷൻ',
+    date: 'തീയതി',
+    time: 'സമയം',
+    venue: 'വേദി',
   },
 } as const;
 
@@ -178,23 +182,51 @@ export async function generateQrPassPng(
   const title =
     (isMalayalam ? banner.titleMl : banner.titleEn).trim() ||
     (isMalayalam ? 'മൾട്ടി സ്പെഷ്യാലിറ്റി മെഡിക്കൽ ക്യാമ്പ്' : EVENT_TITLE);
+  const subtitle =
+    (isMalayalam ? banner.subtitleMl : banner.subtitleEn).trim() ||
+    (isMalayalam
+      ? 'പൂമുഖം ചാരിറ്റബിൾ ട്രസ്റ്റും മലങ്കര മെഡിക്കൽ മിഷനും ചേർന്ന്'
+      : 'Presented by Poomukham Charitable Trust with Malankara Medical Mission');
+  const dateValue = (isMalayalam ? banner.dateMl : banner.dateEn).trim();
+  const timeValue = (isMalayalam ? banner.hoursMl : banner.hoursEn).trim();
+  const venueValue = (isMalayalam ? banner.venueMl : banner.venueEn).trim();
+  const dateTimeLine = `${copy.date}: ${dateValue || '—'} · ${copy.time}: ${timeValue || '—'}`;
+  const venueLine = `${copy.venue}: ${venueValue || '—'}`;
   const clinicFontFamily = '"Plus Jakarta Sans", "Anek Malayalam", system-ui, sans-serif';
-  const titleFontFamily = '"Cormorant Garamond", "Anek Malayalam", Georgia, serif';
   const contentWidth = PASS_WIDTH - CONTENT_X * 2;
-  let titleFontSize = 36;
+  let titleFontSize = 34;
   let titleLines: string[];
   do {
-    context.font = `700 ${titleFontSize}px ${titleFontFamily}`;
+    context.font = `700 ${titleFontSize}px ${clinicFontFamily}`;
     titleLines = wrapText(context, title, contentWidth);
-    if (titleLines.length <= 2 || titleFontSize === 26) break;
+    if (titleLines.length <= 2 || titleFontSize === 24) break;
     titleFontSize -= 1;
   } while (true);
 
-  const brandY = 28;
-  const titleY = 63;
-  const titleLineHeight = titleFontSize + 5;
-  const accentY = titleY + titleLines.length * titleLineHeight + 7;
-  const headerHeight = Math.max(158, accentY + 24);
+  let subtitleFontSize = 16;
+  let subtitleLines: string[];
+  do {
+    context.font = `500 ${subtitleFontSize}px ${clinicFontFamily}`;
+    subtitleLines = wrapText(context, subtitle, contentWidth);
+    if (subtitleLines.length <= 2 || subtitleFontSize === 13) break;
+    subtitleFontSize -= 1;
+  } while (true);
+  context.font = `500 15px ${clinicFontFamily}`;
+  const dateTimeLines = wrapText(context, dateTimeLine, contentWidth);
+  const venueLines = wrapText(context, venueLine, contentWidth);
+
+  const titleY = 24;
+  const titleLineHeight = titleFontSize + 4;
+  const subtitleY = titleY + titleLines.length * titleLineHeight + 7;
+  const subtitleLineHeight = subtitleFontSize + 5;
+  const dateTimeY = subtitleY + subtitleLines.length * subtitleLineHeight + 8;
+  const dateTimeLineHeight = 19;
+  const venueY = dateTimeY + dateTimeLines.length * dateTimeLineHeight + 5;
+  const venueLineHeight = 19;
+  const headerHeight = Math.max(
+    192,
+    venueY + venueLines.length * venueLineHeight + 18
+  );
   const nameLabelY = headerHeight + 34;
   const nameValueY = nameLabelY + 25;
   let nameFontSize = 30;
@@ -208,9 +240,12 @@ export async function generateQrPassPng(
   const nameLineHeight = nameFontSize + 5;
   const mobileLabelY = nameValueY + nameLines.length * nameLineHeight + 19;
   const mobileValueY = mobileLabelY + 26;
-  const qrBoxSize = 380;
-  const qrBoxX = (PASS_WIDTH - qrBoxSize) / 2;
   const qrBoxY = mobileValueY + 46;
+  const qrBoxSize = Math.max(
+    300,
+    Math.min(380, PASS_HEIGHT - qrBoxY - 24 - 24 - 96)
+  );
+  const qrBoxX = (PASS_WIDTH - qrBoxSize) / 2;
   const registrationPanelX = CONTENT_X;
   const registrationPanelY = qrBoxY + qrBoxSize + 24;
   const registrationPanelWidth = contentWidth;
@@ -234,47 +269,20 @@ export async function generateQrPassPng(
   topRoundedRectPath(context, 0, 0, PASS_WIDTH, headerHeight, CARD_RADIUS);
   context.fillStyle = '#0F766E';
   context.fill();
-  context.fillStyle = '#A68438';
-  context.fillRect(0, 0, 8, headerHeight);
-
-  context.save();
-  context.globalAlpha = 0.1;
-  context.strokeStyle = '#D8F0E7';
-  context.lineWidth = 1;
-  for (let x = 430; x < PASS_WIDTH; x += 30) {
-    context.beginPath();
-    context.moveTo(x, 0);
-    context.lineTo(x, headerHeight);
-    context.stroke();
-  }
-  for (let y = 16; y < headerHeight; y += 30) {
-    context.beginPath();
-    context.moveTo(410, y);
-    context.lineTo(PASS_WIDTH, y);
-    context.stroke();
-  }
-  for (let radius = 78; radius <= 180; radius += 34) {
-    context.beginPath();
-    context.arc(PASS_WIDTH - 18, 12, radius, 0, Math.PI * 2);
-    context.stroke();
-  }
-  context.restore();
 
   context.textBaseline = 'top';
   context.textAlign = 'left';
-  context.fillStyle = '#F0D98F';
-  context.font = `700 17px ${clinicFontFamily}`;
-  context.fillText(copy.brand, CONTENT_X, brandY);
-
   context.fillStyle = '#FFFFFF';
-  context.font = `700 ${titleFontSize}px ${titleFontFamily}`;
+  context.font = `700 ${titleFontSize}px ${clinicFontFamily}`;
   drawLines(context, titleLines, CONTENT_X, titleY, titleLineHeight);
-  context.strokeStyle = '#C94B43';
-  context.lineWidth = 5;
-  context.beginPath();
-  context.moveTo(CONTENT_X, accentY);
-  context.lineTo(CONTENT_X + 64, accentY);
-  context.stroke();
+  context.fillStyle = '#D5F2EC';
+  context.font = `500 ${subtitleFontSize}px ${clinicFontFamily}`;
+  drawLines(context, subtitleLines, CONTENT_X, subtitleY, subtitleLineHeight);
+  context.fillStyle = '#ECF8F5';
+  context.font = `500 15px ${clinicFontFamily}`;
+  drawLines(context, dateTimeLines, CONTENT_X, dateTimeY, dateTimeLineHeight);
+  context.fillStyle = '#D5F2EC';
+  drawLines(context, venueLines, CONTENT_X, venueY, venueLineHeight);
 
   drawLabel(context, copy.name, CONTENT_X, nameLabelY);
   context.fillStyle = '#173D2D';
