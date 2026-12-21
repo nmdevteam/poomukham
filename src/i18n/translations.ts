@@ -183,7 +183,7 @@ export const TRANSLATIONS: Record<Language, CopyDictionary> = {
       toggleTo: 'മലയാളം',
     },
     hero: {
-      kicker: 'Public Health Initiative · Free Registration',
+      kicker: 'Public Health Initiative',
       primaryCta: 'Register for Camp',
       secondaryCta: 'View 10 Departments',
       highlightsTitle: 'Camp Services at a Glance',
@@ -366,7 +366,7 @@ export const TRANSLATIONS: Record<Language, CopyDictionary> = {
       toggleTo: 'English',
     },
     hero: {
-      kicker: 'സാമൂഹ്യ ആരോഗ്യ സംരംഭം · സൗജന്യ രജിസ്ട്രേഷൻ',
+      kicker: 'സാമൂഹ്യ ആരോഗ്യ സംരംഭം',
       primaryCta: 'ഇപ്പോൾ രജിസ്റ്റർ ചെയ്യുക',
       secondaryCta: '10 വിഭാഗങ്ങൾ കാണുക',
       highlightsTitle: 'ക്യാമ്പ് സേവനങ്ങൾ ഒറ്റനോട്ടത്തിൽ',
