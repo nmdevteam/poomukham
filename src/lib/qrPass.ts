@@ -15,7 +15,6 @@ const PASS_COPY = {
     registrationId: 'REGISTRATION ID',
     mobile: 'MOBILE',
     date: 'Date',
-    time: 'Time',
     venue: 'Venue',
   },
   ml: {
@@ -23,7 +22,6 @@ const PASS_COPY = {
     registrationId: 'രജിസ്ട്രേഷൻ ഐഡി',
     mobile: 'മൊബൈൽ',
     date: 'തീയതി',
-    time: 'സമയം',
     venue: 'വേദി',
   },
 } as const;
@@ -188,9 +186,8 @@ export async function generateQrPassPng(
       ? 'പൂമുഖം ചാരിറ്റബിൾ ട്രസ്റ്റും മലങ്കര മെഡിക്കൽ മിഷനും ചേർന്ന്'
       : 'Presented by Poomukham Charitable Trust with Malankara Medical Mission');
   const dateValue = (isMalayalam ? banner.dateMl : banner.dateEn).trim();
-  const timeValue = (isMalayalam ? banner.hoursMl : banner.hoursEn).trim();
   const venueValue = (isMalayalam ? banner.venueMl : banner.venueEn).trim();
-  const dateTimeLine = `${copy.date}: ${dateValue || '—'} · ${copy.time}: ${timeValue || '—'}`;
+  const dateLine = `${copy.date}: ${dateValue || '—'}`;
   const venueLine = `${copy.venue}: ${venueValue || '—'}`;
   const clinicFontFamily = '"Plus Jakarta Sans", "Anek Malayalam", system-ui, sans-serif';
   const contentWidth = PASS_WIDTH - CONTENT_X * 2;
@@ -212,16 +209,16 @@ export async function generateQrPassPng(
     subtitleFontSize -= 1;
   } while (true);
   context.font = `500 15px ${clinicFontFamily}`;
-  const dateTimeLines = wrapText(context, dateTimeLine, contentWidth);
+  const dateLines = wrapText(context, dateLine, contentWidth);
   const venueLines = wrapText(context, venueLine, contentWidth);
 
   const titleY = 24;
   const titleLineHeight = titleFontSize + 4;
   const subtitleY = titleY + titleLines.length * titleLineHeight + 7;
   const subtitleLineHeight = subtitleFontSize + 5;
-  const dateTimeY = subtitleY + subtitleLines.length * subtitleLineHeight + 8;
-  const dateTimeLineHeight = 19;
-  const venueY = dateTimeY + dateTimeLines.length * dateTimeLineHeight + 5;
+  const dateY = subtitleY + subtitleLines.length * subtitleLineHeight + 8;
+  const dateLineHeight = 19;
+  const venueY = dateY + dateLines.length * dateLineHeight + 5;
   const venueLineHeight = 19;
   const headerHeight = Math.max(
     192,
@@ -280,7 +277,7 @@ export async function generateQrPassPng(
   drawLines(context, subtitleLines, CONTENT_X, subtitleY, subtitleLineHeight);
   context.fillStyle = '#ECF8F5';
   context.font = `500 15px ${clinicFontFamily}`;
-  drawLines(context, dateTimeLines, CONTENT_X, dateTimeY, dateTimeLineHeight);
+  drawLines(context, dateLines, CONTENT_X, dateY, dateLineHeight);
   context.fillStyle = '#D5F2EC';
   drawLines(context, venueLines, CONTENT_X, venueY, venueLineHeight);
 
